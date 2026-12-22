@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Bob AI</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #edf3ff; background: radial-gradient(circle at 15% 0%, #203c66 0, transparent 35%), #0b1220; }
+    .shell { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 32px 0; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .logo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, #7c9cff, #a78bfa); color: #101827; font-size: 25px; font-weight: 900; box-shadow: 0 8px 28px #667eea44; }
+    h1 { margin: 0; font-size: 25px; letter-spacing: -.6px; }
+    .sub { color: #9aabc7; font-size: 13px; margin-top: 3px; }
+    .pill { border: 1px solid #2b3a55; color: #b7c7e4; padding: 8px 11px; border-radius: 999px; font-size: 12px; }
+    .panel { background: #111c2eeb; border: 1px solid #263651; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 70px #0005; }
+    .settings { display: flex; gap: 12px; align-items: end; padding: 16px; border-bottom: 1px solid #263651; flex-wrap: wrap; }
+    label { display: block; color: #aab9d3; font-size: 12px; margin-bottom: 7px; }
+    .field { flex: 1; min-width: 190px; }
+    input, select { width: 100%; border: 1px solid #334560; background: #0c1627; color: #eef4ff; border-radius: 11px; padding: 11px 12px; outline: none; }
+    input:focus, select:focus { border-color: #8da7ff; }
+    #chat { height: min(58vh, 570px); min-height: 350px; overflow-y: auto; padding: 22px 18px; display: flex; flex-direction: column; gap: 15px; }
+    .message { max-width: min(78%, 680px); padding: 12px 15px; border-radius: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .assistant { align-self: flex-start; background: #1b2b43; border: 1px solid #2b405e; border-bottom-left-radius: 5px; }
+    .user { align-self: flex-end; background: linear-gradient(135deg, #536fe0, #7657c9); border-bottom-right-radius: 5px; }
+    .welcome { color: #aebdd5; text-align: center; margin: auto; max-width: 440px; line-height: 1.6; }
+    .welcome strong { display: block; color: #eef4ff; font-size: 20px; margin-bottom: 6px; }
+    .composer { display: flex; gap: 10px; padding: 15px; border-top: 1px solid #263651; background: #0f1929; }
+    .composer input { flex: 1; }
+    button { border: 0; cursor: pointer; border-radius: 11px; padding: 0 19px; font-weight: 750; color: #111a2b; background: linear-gradient(135deg, #9db2ff, #b7a0ff); }
+    button:disabled { opacity: .55; cursor: wait; }
+    .hint { color: #8192ad; font-size: 11px; padding: 0 17px 15px; }
+    .error { color: #ffb4b4; }
+    @media (max-width: 560px) { .shell { padding: 18px 0; } header { align-items: flex-start; } .pill { display: none; } #chat { min-height: 48vh; } .message { max-width: 92%; } .composer { padding: 11px; } button { padding: 0 14px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="logo">B</div><div><h1>Bob AI</h1><div class="sub">Your customizable AI assistant</div></div></div>
+      <div class="pill">● Ready when you are</div>
+    </header>
+
+    <section class="panel">
+      <div class="settings">
+        <div class="field">
+          <label for="personality">Bob's personality</label>
+          <input id="personality" value="Friendly, curious, and helpful" maxlength="500">
+        </div>
+        <div class="field" style="max-width:190px">
+          <label for="accent">Accent color</label>
+          <select id="accent">
+            <option value="#9db2ff">Blue</option>
+            <option value="#a7e8c5">Mint</option>
+            <option value="#ffb4d2">Pink</option>
+            <option value="#f6ce8b">Gold</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="chat" aria-live="polite">
+        <div class="welcome"><strong>Hey, I'm Bob.</strong>Ask me something, brainstorm an idea, or just say hello. You can change my personality above.</div>
+      </div>
+
+      <form class="composer" id="form">
+        <input id="prompt" autocomplete="off" placeholder="Message Bob..." aria-label="Message Bob" maxlength="8000" required>
+        <button id="send" type="submit">Send ↗</button>
+      </form>
+      <div class="hint">Your chat history stays in this browser tab. Don't share private or sensitive information.</div>
+    </section>
+  </main>
+
+  <script>
+    const chat = document.querySelector("#chat");
+    const form = document.querySelector("#form");
+    const promptInput = document.querySelector("#prompt");
+    const sendButton = document.querySelector("#send");
+    const personalityInput = document.querySelector("#personality");
+    const accentInput = document.querySelector("#accent");
+    const messages = [];
+
+    accentInput.addEventListener("change", () => {
+      document.querySelector(".logo").style.background = `linear-gradient(135deg, ${accentInput.value}, #a78bfa)`;
+      document.querySelector("#send").style.background = accentInput.value;
+    });
+
+    function addMessage(role, content) {
+      const welcome = chat.querySelector(".welcome");
+      if (welcome) welcome.remove();
+      const bubble = document.createElement("div");
+      bubble.className = "message " + role;
+      bubble.textContent = content;
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const content = promptInput.value.trim();
+      if (!content || sendButton.disabled) return;
+
+      promptInput.value = "";
+      messages.push({ role: "user", content });
+      addMessage("user", content);
+      sendButton.disabled = true;
+      sendButton.textContent = "Thinking...";
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages,
+            personality: personalityInput.value.trim()
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Something went wrong.");
+        messages.push({ role: "assistant", content: data.reply });
+        addMessage("assistant", data.reply);
+      } catch (error) {
+        addMessage("assistant", "I hit a problem: " + error.message);
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send ↗";
+        promptInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
