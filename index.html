@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Bob AI — Your pocket-sized assistant</title>
+<style>
+:root{color-scheme:dark;--accent:#9baeff;--bg:#0b1020;--panel:#121a2d;--line:#273451;--muted:#9ba9c5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#263b68 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#33245c 0,transparent 32%),var(--bg);color:#f2f5ff;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.shell{width:min(980px,calc(100% - 28px));margin:auto;padding:28px 0 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,var(--accent),#b99bff);color:#101629;font-weight:950;font-size:26px;box-shadow:0 8px 28px #829aff44}h1{font-size:24px;letter-spacing:-.7px;margin:0}.sub{font-size:12px;color:var(--muted)}.status{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#c4cee3;font-size:12px}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:15px}.side,.chatbox{background:#111a2bea;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px #0005;overflow:hidden}.side{padding:17px;height:max-content}.side h2{font-size:13px;margin:0 0 13px;color:#dbe4fa}.field{margin-bottom:15px}label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #354563;background:#0b1426;color:#f1f4ff;border-radius:11px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.note{font-size:11px;color:#8998b4;margin-top:14px}.demo{display:inline-flex;gap:7px;align-items:center;border:1px solid #63552d;color:#f5d998;background:#382f1b66;border-radius:999px;padding:6px 10px;font-size:11px;margin-top:2px}.chatbox{display:flex;flex-direction:column;min-height:620px}.chathead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chathead strong{font-size:14px}.chathead span{font-size:11px;color:var(--muted)}#chat{flex:1;min-height:440px;max-height:65vh;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}.welcome{margin:auto;text-align:center;max-width:440px;color:#aab8d2}.orb{width:66px;height:66px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#aa8af0);color:#101629;font-size:30px;font-weight:900;box-shadow:0 10px 35px #829aff33}.welcome strong{display:block;font-size:21px;color:#f3f6ff;margin-bottom:5px}.suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}.suggestions button{border:1px solid #364664;background:#18243a;color:#dce5fb;border-radius:999px;padding:8px 11px;font-size:11px;cursor:pointer}.message{max-width:min(82%,650px);padding:12px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{align-self:flex-start;background:#1a2942;border:1px solid #2b405f;border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent),#a58cf0);color:#11182b;border-bottom-right-radius:5px}.composer{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line);background:#0e1728}.composer input{flex:1}.send{border:0;border-radius:11px;padding:0 19px;font-weight:800;color:#11182b;background:var(--accent);cursor:pointer}.send:disabled{opacity:.6;cursor:wait}.foot{padding:0 16px 13px;color:#7888a5;font-size:10px}.clear{background:none;border:0;color:#aebbd4;font-size:11px;cursor:pointer}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.side{order:2}.chatbox{min-height:580px}.top{align-items:flex-start}.status{font-size:10px}#chat{max-height:55vh;min-height:390px}}@media(max-width:430px){.shell{padding-top:18px}.status{display:none}.message{max-width:92%}.composer{padding:10px}.send{padding:0 13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="logo">B</div><div><h1>Bob AI</h1><div class="sub">A little assistant with a lot of personality.</div></div></div><div class="status">● Demo mode · No account needed</div></header>
+<div class="layout">
+<aside class="side"><h2>Make Bob yours</h2>
+<div class="field"><label for="personality">PERSONALITY</label><input id="personality" maxlength="120" value="friendly, curious, and helpful"></div>
+<div class="field"><label for="accent">ACCENT COLOR</label><select id="accent"><option value="#9baeff">Electric blue</option><option value="#91e2c0">Mint green</option><option value="#ffacd0">Bubblegum pink</option><option value="#f4c879">Golden glow</option><option value="#c2a2ff">Purple</option></select></div>
+<div class="demo">✦ DEMO MODE</div>
+<p class="note">This version runs right in your browser. It uses sample replies, not a live AI model. Your messages stay in this tab and aren't sent to a server.</p>
+</aside>
+<section class="chatbox"><div class="chathead"><strong>Chat with Bob</strong><button class="clear" id="clear" type="button">Clear chat ↺</button></div>
+<div id="chat" aria-live="polite"><div class="welcome"><div class="orb">B</div><strong>Hey, I'm Bob!</strong>I'm your demo assistant. Try a message and see what I can do.<div class="suggestions"><button type="button" data-prompt="Tell me a fun fact">A fun fact</button><button type="button" data-prompt="Help me brainstorm a game idea">Brainstorm a game</button><button type="button" data-prompt="Give me a tiny productivity tip">A productivity tip</button></div></div></div>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" maxlength="2000" placeholder="Message Bob..." aria-label="Message Bob" required><button class="send" type="submit">Send ↗</button></form><div class="foot">Demo replies are generated locally. Don't enter private information.</div>
+</section></div></main>
+<script>
+const chat=document.querySelector('#chat'),form=document.querySelector('#form'),promptInput=document.querySelector('#prompt'),personality=document.querySelector('#personality'),accent=document.querySelector('#accent');
+function add(role,text){const welcome=chat.querySelector('.welcome');if(welcome)welcome.remove();const el=document.createElement('div');el.className='message '+role;el.textContent=text;chat.append(el);chat.scrollTop=chat.scrollHeight}
+function replyTo(text){const s=text.toLowerCase();let answer;
+if(/hello|hi|hey|yo\b/.test(s))answer="Hey there! 👋 I'm Bob, running in demo mode. What's on your mind?";
+else if(/fun fact|fact/.test(s))answer="Fun fact: Octopuses have three hearts, and two of them help move blood to the gills. Nature is wonderfully weird.";
+else if(/game|brainstorm|idea/.test(s))answer="Game idea: build a tiny floating-island world where every island has one strange rule. Players connect islands, discover the rules, and solve cozy puzzles. Want to add a twist?";
+else if(/productivity|focus|study|homework/.test(s))answer="Tiny tip: pick one task, make the first step ridiculously small, and work on just that for five minutes. Starting is often the hardest part.";
+else if(/who are you|what are you/.test(s))answer="I'm Bob AI — a customizable assistant prototype. Right now I'm using built-in demo replies, not a live AI model.";
+else if(/joke|funny/.test(s))answer="Why did the computer go to the doctor? It had a bad case of the bytes. 😄";
+else if(/help|can you/.test(s))answer="I can show sample replies, share a few ideas, and keep you company while you test the interface. In this demo I can't look things up or generate live AI answers.";
+else answer="That's an interesting thought! I'm in demo mode, so I can't reason about every topic yet. A live AI connection would be needed for open-ended answers. ✨";
+return "("+ (personality.value.trim()||"friendly") +" Bob) "+answer}
+form.addEventListener('submit',e=>{e.preventDefault();const value=promptInput.value.trim();if(!value)return;add('user',value);promptInput.value='';const button=form.querySelector('button');button.disabled=true;setTimeout(()=>{add('assistant',replyTo(value));button.disabled=false;promptInput.focus()},350)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{promptInput.value=b.dataset.prompt;form.requestSubmit()}));
+document.querySelector('#clear').addEventListener('click',()=>{chat.innerHTML='<div class="welcome"><div class="orb">B</div><strong>Chat cleared!</strong>Ready for a fresh conversation?</div>'});
+accent.addEventListener('change',()=>document.documentElement.style.setProperty('--accent',accent.value));
+</script>
+</body></html>
